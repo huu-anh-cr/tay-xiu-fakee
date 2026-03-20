@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài Xỉu Phake</title>
+    <!-- LINK TO CSS FILE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-app">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="user-info">
+                <span>PLAYER 1</span>
+            </div>
+            <div class="score-display">
+                $ <span id="score">100,000</span>
+            </div>
+            
+            <!-- NEW: Right Panel for Info + Settings -->
+            <div class="header-right-panel">
+                <div class="session-info">
+                    Q: <span id="question-count">1</span>/<span id="total-count">15</span>
+                </div>
+                <div class="audio-controls">
+                    <!-- Music Toggle (Default OFF) -->
+                    <img id="btn-music" src="assets/musicoff.png" alt="Music" class="icon-btn">
+                    <!-- Sound Toggle (Default ON) -->
+                    <img id="btn-sound" src="assets/soundon.png" alt="Sound" class="icon-btn">
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN STAGE -->
+        <section id="main-stage">
+            
+            <div id="timer-display">15</div>
+
+            <!-- The Layers -->
+            <div id="plate">PLATE</div>
+            
+            <div id="dice-group">
+                <div class="die-placeholder">?</div>
+                <div class="die-placeholder">?</div>
+                <div class="die-placeholder">?</div>
+            </div>
+
+            <!-- The Bowl covers the dice -->
+            <div id="bowl">BOWL</div>
+
+            <!-- Controls -->
+            <div class="gate-btn" id="btn-tai">
+                <span>TÀI</span>
+            </div>
+            <div class="gate-btn" id="btn-xiu">
+                <span>XỈU</span>
+            </div>
+
+            <!-- NEW: Bet Info Display (Between Tai/Xiu) -->
+            <div id="bet-info-container">
+                <div class="bet-label">CƯỢC:</div>
+                <div id="current-bet-display">0</div>
+                <button id="btn-cancel-bet" class="cancel-btn">HỦY</button>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <!-- Bet Amount Selection - UPDATED RANGE -->
+            <div class="chip-container">
+                <div class="chip">1K</div>
+                <div class="chip">5K</div>
+                <div class="chip">10K</div>
+                <div class="chip">50K</div>
+                <div class="chip">100K</div>
+                <div class="chip">ALL</div>
+            </div>
+
+            <!-- Win/Loss History -->
+            <div class="history-bar">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </footer>
+
+        <!-- MODAL 1: The Quiz -->
+        <div id="quiz-modal">
+            <div class="modal-content">
+                <div class="question-text">
+                    What does HTML stand for?
+                </div>
+                
+                <!-- Multiple Choice Container (Grid) -->
+                <div class="answers-grid">
+                    <button class="answer-btn">HyperText Markup Language</button>
+                    <button class="answer-btn">HighText Machine Language</button>
+                    <button class="answer-btn">Home Tool Mark Language</button>
+                    <button class="answer-btn">HyperLinks Text Language</button>
+                </div>
+
+                <!-- Short Answer Container (Hidden by default) -->
+                <div id="sa-container" style="display: none; margin-top: 15px;">
+                    <input type="text" id="sa-input" placeholder="Type your answer here..." 
+                           style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ccc; font-size: 16px; margin-bottom: 15px;">
+                    <button id="btn-submit-sa" class="answer-btn" style="width: 100%; background: #2ecc71; color: white; border: none;">
+                        Submit Answer
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MODAL 2: Game Over (NEW) -->
+        <div id="game-over-modal" style="display: none;"> <!-- Hidden by default -->
+            <div class="modal-content">
+                <h2 style="color: #d4af37; margin-bottom: 20px; font-size: 28px;">KẾT THÚC</h2>
+                
+                <div style="margin-bottom: 15px; font-size: 18px;">
+                    Tên: <span style="font-weight: bold;">PLAYER 1</span>
+                </div>
+                
+                <div style="margin-bottom: 15px; font-size: 18px;">
+                    Số tiền bạn có: <br>
+                    <span id="final-score" style="color: #2ecc71; font-weight: bold; font-size: 24px;">0</span>
+                </div>
+                
+                <div style="margin-bottom: 25px; font-size: 18px;">
+                    Danh hiệu: <br>
+                    <span id="final-rank" style="color: #f1c40f; font-weight: bold; font-size: 22px;">---</span>
+                </div>
+
+                <button id="btn-restart" class="answer-btn" style="background: radial-gradient(circle, #ffd700, #daa520); color: black; width: 100%; border: 2px solid white;">
+                    CHƠI LẠI
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL 3: Database Configuration (ĐÂY LÀ PHẦN MỚI THÊM VÀO) -->
+        <div id="db-modal-overlay" class="hidden">
+            <div class="db-modal-content">
+                <div class="db-header">
+                    <h3>⚙️ Cấu Hình Dữ Liệu</h3>
+                </div>
+                
+                <div class="db-body">
+                    <label for="sheet-url-input">Google Sheet URL (CSV/JSON)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="sheet-url-input" placeholder="Paste link Google Sheet tại đây..." autocomplete="off">
+                    </div>
+                    
+                    <div id="db-status-msg" class="status-idle">
+                        Sẵn sàng tải dữ liệu mới...
+                    </div>
+                </div>
+
+                <div class="db-actions">
+                    <button id="btn-close-db" class="btn-secondary">Đóng</button>
+                    <button id="btn-load-db" class="btn-primary">Tải Dữ Liệu</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- HIDDEN AUDIO PLAYERS -->
+    <audio id="bgm-sound" src="assets/bgm.mp3" loop></audio>
+    <audio id="shake-sound" src="assets/shake.mp3"></audio>
+    <audio id="win-sound" src="assets/win.mp3"></audio>
+    <audio id="lose-sound" src="assets/lose.mp3"></audio>
+    <audio id="bet-sound" src="assets/bet.mp3"></audio>
+
+    <!-- LINK TO JS FILES -->
+    <script src="script.js"></script>
+    <script src="database.js"></script>
+
+</body>
+</html>
